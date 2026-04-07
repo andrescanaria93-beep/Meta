@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIVEL SUPERIOR — Plan Andrés 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F2C96B;
+    --gold-dim: #8A6B20;
+    --dark: #0A0905;
+    --dark2: #111009;
+    --dark3: #1A1710;
+    --mid: #252218;
+    --mid2: #2E2A1D;
+    --text: #E8E0CC;
+    --text-dim: #8A8070;
+    --red: #C0392B;
+    --green: #27AE60;
+    --blue: #2980B9;
+    --accent: #E67E22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(212,168,67,0.04) 39px, rgba(212,168,67,0.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(212,168,67,0.04) 39px, rgba(212,168,67,0.04) 40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 12vw, 100px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--text-dim);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 30px auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  /* ─── DIAGNÓSTICO ─── */
+  .section { margin: 50px 0; }
+  
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  /* ─── DIAGNÓSTICO CARDS ─── */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .diag-card {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .diag-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .diag-card.strength::before { background: var(--green); }
+  .diag-card.weakness::before { background: var(--red); }
+  .diag-card.opp::before { background: var(--gold); }
+  .diag-card.threat::before { background: var(--accent); }
+
+  .diag-card:hover { border-color: rgba(212,168,67,0.3); }
+
+  .diag-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .diag-card.strength .diag-card-title { color: var(--green); }
+  .diag-card.weakness .diag-card-title { color: var(--red); }
+  .diag-card.opp .diag-card-title { color: var(--gold); }
+  .diag-card.threat .diag-card-title { color: var(--accent); }
+
+  .diag-item {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .diag-item::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ─── BLOCKERS ─── */
+  .blocker-card {
+    background: var(--dark3);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-left: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .blocker-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--red);
+    opacity: 0.4;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .blocker-content h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .blocker-content p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ─── FASES ─── */
+  .fase-wrapper { position: relative; }
+  
+  .fase-line {
+    position: absolute;
+    left: 28px;
+    top: 50px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .fase-card {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 10px;
+    padding: 26px 26px 26px 70px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .fase-card:hover {
+    border-color: rgba(212,168,67,0.35);
+    transform: translateX(4px);
+    background: var(--mid);
+  }
+
+  .fase-num {
+    position: absolute;
+    left: 16px;
+    top: 22px;
+    width: 28px;
+    height: 28px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dark);
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .fase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .fase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .fase-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: rgba(212,168,67,0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .fase-objetivo {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+  }
+
+  .fase-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .fase-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fase-action {
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 6px 10px;
+    background: rgba(212,168,67,0.05);
+    border-left: 2px solid var(--gold-dim);
+    border-radius: 0 4px 4px 0;
+    line-height: 1.5;
+  }
+
+  .fase-target {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .target-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .target-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--green);
+  }
+
+  /* ─── REGLAS ─── */
+  .regla-card {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .regla-card:hover { border-color: rgba(212,168,67,0.3); }
+
+  .regla-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .regla-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .regla-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ─── MÉTRICAS ─── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .metric-card {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .metric-card:hover {
+    border-color: rgba(212,168,67,0.35);
+    transform: translateY(-2px);
+  }
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .metric-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ─── SEMANA IDEAL ─── */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .day-col {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .day-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .day-block {
+    font-size: 9px;
+    line-height: 1.4;
+    padding: 5px 4px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    color: var(--dark);
+    font-weight: 700;
+  }
+  .db-free { background: #27AE60; }
+  .db-client { background: var(--gold); }
+  .db-ecom { background: var(--accent); }
+  .db-trade { background: #2980B9; }
+  .db-learn { background: #8E44AD; color: #fff; }
+  .db-rest { background: var(--mid2); color: var(--text-dim); }
+
+  /* ─── MENTALIDAD ─── */
+  .mantra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .mantra-card {
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 8px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .mantra-card:hover {
+    border-color: rgba(212,168,67,0.35);
+  }
+
+  .mantra-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .mantra-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+  }
+
+  /* ─── CTA FOOTER ─── */
+  .cta-section {
+    text-align: center;
+    padding: 60px 0 80px;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .cta-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+
+  .cta-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  /* ─── ANIMS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── BARRA DE INGRESO ─── */
+  .income-bar-wrap { margin-bottom: 20px; }
+  .income-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .ibl-name { font-size: 12px; color: var(--text-dim); }
+  .ibl-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
+  .income-bar-bg {
+    height: 6px;
+    background: var(--mid2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .income-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── NAV TABS ─── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--mid); }
+  .tab-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  @media (max-width: 600px) {
+    .diag-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .mantra-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Andrés Canaria · Bogotá · 2026</div>
+    <h1>NIVEL<br>SUPERIOR</h1>
+    <div class="hero-sub">Tu plan de debloqueo económico — construido desde donde estás</div>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- TABS NAV -->
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('diagnostico')">Diagnóstico</button>
+    <button class="tab-btn" onclick="switchTab('blockers')">Bloqueos</button>
+    <button class="tab-btn" onclick="switchTab('fases')">Fases</button>
+    <button class="tab-btn" onclick="switchTab('semana')">Semana</button>
+    <button class="tab-btn" onclick="switchTab('reglas')">Reglas</button>
+    <button class="tab-btn" onclick="switchTab('mentalidad')">Mentalidad</button>
+  </div>
+
+  <!-- TAB: DIAGNÓSTICO -->
+  <div class="tab-content active" id="tab-diagnostico">
+
+    <div class="section reveal">
+      <div class="section-label">01 — Diagnóstico Real</div>
+      <div class="section-title">DÓNDE ESTÁS HOY</div>
+
+      <div class="diag-grid">
+        <div class="diag-card strength">
+          <div class="diag-card-title">✦ Fortalezas</div>
+          <div class="diag-item">Skills digitales de alta demanda (CRO, Meta Ads, Shopify)</div>
+          <div class="diag-item">Experiencia real entregando resultados a clientes</div>
+          <div class="diag-item">Mentalidad de constructor + visión de largo plazo</div>
+          <div class="diag-item">Capacidad de crear herramientas propias (HTML, automatización)</div>
+          <div class="diag-item">Disciplina: 5am, rutina clara, padre presente</div>
+        </div>
+        <div class="diag-card weakness">
+          <div class="diag-card-title">✦ Debilidades activas</div>
+          <div class="diag-item">Demasiados proyectos simultáneos → energía dispersa</div>
+          <div class="diag-item">Trading en demo consume tiempo sin generar ingreso real</div>
+          <div class="diag-item">Tarifas freelance probablemente por debajo del mercado</div>
+          <div class="diag-item">Sin sistema de adquisición de clientes predecible</div>
+          <div class="diag-item">E-commerce, TikTok y Roblox aún en idea/inicio</div>
+        </div>
+        <div class="diag-card opp">
+          <div class="diag-card-title">✦ Oportunidades</div>
+          <div class="diag-item">La IA dispara la demanda de automatización en Colombia</div>
+          <div class="diag-item">Escasez de especialistas CRO con Meta Ads en LatAm</div>
+          <div class="diag-item">E-commerce salud/bienestar creciendo +25% anual en CO</div>
+          <div class="diag-item">Tu herramienta "Automatiza con IA" puede ser producto</div>
+          <div class="diag-item">XM no-deposit bonus = capital sin riesgo propio</div>
+        </div>
+        <div class="diag-card threat">
+          <div class="diag-card-title">✦ Amenazas</div>
+          <div class="diag-item">Saturación de freelancers genéricos → debes diferenciarte</div>
+          <div class="diag-item">Inconsistencia de ingresos = estrés que bloquea decisiones</div>
+          <div class="diag-item">Trading mal ejecutado puede drenar tiempo y foco</div>
+          <div class="diag-item">Procrastinación disfrazada de "investigación"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section reveal">
+      <div class="section-label">02 — Proyección de ingresos</div>
+      <div class="section-title">A DÓNDE VAS A LLEGAR</div>
+
+      <div class="income-bar-wrap" id="bar1">
+        <div class="income-bar-label"><span class="ibl-name">Freelance actual (estimado)</span><span class="ibl-val">~$600 USD/mes</span></div>
+        <div class="income-bar-bg"><div class="income-bar-fill" style="background: #27AE60;" data-target="30"></div></div>
+      </div>
+      <div class="income-bar-wrap" id="bar2">
+        <div class="income-bar-label"><span class="ibl-name">Meta 3 meses — Freelance premium</span><span class="ibl-val">$1,500 USD/mes</span></div>
+        <div class="income-bar-bg"><div class="income-bar-fill" style="background: var(--gold);" data-target="60"></div></div>
+      </div>
+      <div class="income-bar-wrap" id="bar3">
+        <div class="income-bar-label"><span class="ibl-name">Meta 6 meses — Freelance + E-commerce</span><span class="ibl-val">$2,500 USD/mes</span></div>
+        <div class="income-bar-bg"><div class="income-bar-fill" style="background: var(--accent);" data-target="75"></div></div>
+      </div>
+      <div class="income-bar-wrap" id="bar4">
+        <div class="income-bar-label"><span class="ibl-name">Meta 12 meses — Sistema completo</span><span class="ibl-val">$4,000+ USD/mes</span></div>
+        <div class="income-bar-bg"><div class="income-bar-fill" style="background: #9B59B6;" data-target="95"></div></div>
+      </div>
+
+      <br>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Horizonte</div>
+          <div class="metric-value" style="color: var(--gold);">12</div>
+          <div class="metric-sub">meses para cambio real</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Meta mensual USD</div>
+          <div class="metric-value" style="color: var(--green);">$4K</div>
+          <div class="metric-sub">~$16M COP/mes</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Fuentes de ingreso</div>
+          <div class="metric-value" style="color: var(--accent);">4</div>
+          <div class="metric-sub">Diversificadas y activas</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB: BLOQUEOS -->
+  <div class="tab-content" id="tab-blockers">
+    <div class="section reveal">
+      <div class="section-label">02 — Los verdaderos enemigos</div>
+      <div class="section-title">QUÉ TE TIENE BLOQUEADO</div>
+
+      <div class="blocker-card">
+        <div class="blocker-num">01</div>
+        <div class="blocker-content">
+          <h4>Dispersión de proyectos — El mayor asesino de progreso</h4>
+          <p>Freelance + e-commerce + trading + TikTok + Roblox al mismo tiempo = ninguno avanza. Tu mente no puede estar en cinco mundos. Cada proyecto nuevo que inicias sin terminar el anterior es una deuda de atención que pagas con resultados mediocres en todo. La dispersión se siente como trabajo, pero produce cero momentum.</p>
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-num">02</div>
+        <div class="blocker-content">
+          <h4>Ingreso no predecible = ansiedad = malas decisiones</h4>
+          <p>Sin un sistema de adquisición de clientes consistente, vives en modo reactivo. Aceptas proyectos mal pagados por miedo, no puedes invertir tiempo en productos propios porque "no hay con qué", y el estrés financiero cortocircuita la creatividad estratégica. El primer desbloqueador no es un proyecto nuevo — es estabilizar el ingreso base.</p>
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-num">03</div>
+        <div class="blocker-content">
+          <h4>Tarifas de freelancer novato con skills de experto</h4>
+          <p>Un especialista en CRO + Meta Ads en LatAm que sabe Shopify Liquid cobra $40-80 USD/hora en el mercado internacional. Si cobras menos de $25/hora o vendes proyectos a precio de paquete básico, estás subsidiando a tus clientes con tu tiempo. Subir tarifas es el cambio de mayor ROI que puedes hacer esta semana.</p>
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-num">04</div>
+        <div class="blocker-content">
+          <h4>El trading demo consume energía de construcción</h4>
+          <p>El trading demo a las 8:30pm es una rutina de aprendizaje válida, pero no es ingreso. El riesgo real: que se convierta en una zona de confort que se siente productiva. Mantenerlo acotado (máximo 45min/día) y con fecha límite clara para pasar a real o pausar es clave para que no te robe el tiempo que necesita tu negocio.</p>
+        </div>
+      </div>
+
+      <div class="blocker-card">
+        <div class="blocker-num">05</div>
+        <div class="blocker-content">
+          <h4>Construir herramientas sin monetizarlas</h4>
+          <p>Construiste "Automatiza con IA", el journal de trading, Mi Sistema v2, informes CRO interactivos... pero ¿cuántos de esos los estás vendiendo? Tienes un portfolio de activos digitales durmiendo. La brecha entre crear y vender es donde la mayoría de los freelancers mueren. Ya tienes el producto — te falta el canal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: FASES -->
+  <div class="tab-content" id="tab-fases">
+    <div class="section reveal">
+      <div class="section-label">03 — El camino</div>
+      <div class="section-title">LAS 5 FASES DE TU SUBIDA</div>
+      <p style="font-size:13px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.7;">Cada fase tiene un objetivo único, acciones concretas y una meta de ingreso. NO pases a la siguiente fase hasta tener la anterior estabilizada. El secreto del momentum es ir en orden.</p>
+
+      <div class="fase-wrapper">
+        <div class="fase-line"></div>
+
+        <div class="fase-card">
+          <div class="fase-num">1</div>
+          <div class="fase-header">
+            <div class="fase-title">REPOSICIONAMIENTO INMEDIATO</div>
+            <div class="fase-meta">Semanas 1–3</div>
+          </div>
+          <div class="fase-objetivo">Objetivo: Dejar de ser "freelancer genérico" → convertirte en especialista premium</div>
+          <div class="fase-desc">Antes de buscar más clientes, necesitas redefinir quién eres y cuánto cobras. Tu oferta actual está subvalorada para el nivel de resultado que entregas.</div>
+          <div class="fase-actions">
+            <div class="fase-action">🔁 Reescribe tu perfil de Workana/Freelancer como "Especialista en CRO + Meta Ads para e-commerce en LatAm" — nicho específico, no generalista</div>
+            <div class="fase-action">💰 Sube tarifas mínimo 30–40% esta semana. Si te da miedo, ese miedo confirma que estás cobrando poco</div>
+            <div class="fase-action">📦 Crea 3 paquetes cerrados: Starter ($300), Growth ($600), Premium ($1,200). Precio fijo, scope fijo, entrega clara</div>
+            <div class="fase-action">📸 Toma los 2 mejores resultados que has entregado (Portal del Despertar, auditorías CRO) y conviértelos en casos de éxito con métricas</div>
+            <div class="fase-action">🚫 Pausa Roblox y TikTok cars. No los elimines — ponlos en lista de espera. Foco total en ingreso base</div>
+          </div>
+          <div class="fase-target">
+            <span class="target-label">Meta de ingreso</span>
+            <span class="target-value">$1,000–1,500 USD</span>
+          </div>
+        </div>
+
+        <div class="fase-card">
+          <div class="fase-num">2</div>
+          <div class="fase-header">
+            <div class="fase-title">SISTEMA DE CLIENTES RECURRENTES</div>
+            <div class="fase-meta">Semanas 4–8</div>
+          </div>
+          <div class="fase-objetivo">Objetivo: Ingresos predecibles, no por proyecto sino por retainer mensual</div>
+          <div class="fase-desc">Un cliente en retainer mensual vale 10x más que uno de proyecto único. Tu conocimiento de Meta Ads + CRO es perfecto para oferta de mantenimiento y optimización continua.</div>
+          <div class="fase-actions">
+            <div class="fase-action">📅 Diseña un retainer de $300-400 USD/mes: gestión Meta Ads + 1 optimización de landing/mes + reporte mensual</div>
+            <div class="fase-action">📧 Contacta tus 5 mejores clientes pasados con una oferta de retainer (la mayoría preferirán no buscar a alguien nuevo)</div>
+            <div class="fase-action">🤖 Automatiza tu onboarding con n8n/Make: formulario → contrato → factura → carpeta Drive, todo automático</div>
+            <div class="fase-action">💡 Crea una oferta de "Diagnóstico de 30min" gratuito como gancho → convierte el 30% en cliente pagador</div>
+            <div class="fase-action">📊 Meta: 3 clientes en retainer = $1,000 USD/mes fijo sin buscar proyectos nuevos</div>
+          </div>
+          <div class="fase-target">
+            <span class="target-label">Meta de ingreso</span>
+            <span class="target-value">$1,500–2,000 USD</span>
+          </div>
+        </div>
+
+        <div class="fase-card">
+          <div class="fase-num">3</div>
+          <div class="fase-header">
+            <div class="fase-title">MONETIZAR LO YA CONSTRUIDO</div>
+            <div class="fase-meta">Mes 2–3</div>
+          </div>
+          <div class="fase-objetivo">Objetivo: Convertir tus herramientas existentes en productos que vendan</div>
+          <div class="fase-desc">Ya tienes activos digitales de alto valor. El error es construir más sin vender lo que ya tienes. Esta fase es 100% ejecución de ventas, no creación.</div>
+          <div class="fase-actions">
+            <div class="fase-action">📱 "Automatiza con IA" → Empaquétalo como curso/toolkit vendido a $29-49 USD en Gumroad. Target: agencias, freelancers, emprendedores CO/ARG/MEX</div>
+            <div class="fase-action">📋 Tus plantillas de informes CRO interactivos → véndelas en Gumroad como "Plantilla Auditoría CRO Pro" a $19 USD</div>
+            <div class="fase-action">🎯 Crea una landing page en 48 horas para cada producto (tú puedes hacerlo en horas, no días)</div>
+            <div class="fase-action">📣 Distribuye en: grupos de Facebook de emprendedores CO, LinkedIn, WhatsApp de freelancers — orgánico primero</div>
+            <div class="fase-action">🔁 Con las primeras 10 ventas, reinvierte en $50 de Meta Ads para escalar</div>
+          </div>
+          <div class="fase-target">
+            <span class="target-label">Meta de ingreso</span>
+            <span class="target-value">+$300–500 pasivo</span>
+          </div>
+        </div>
+
+        <div class="fase-card">
+          <div class="fase-num">4</div>
+          <div class="fase-header">
+            <div class="fase-title">E-COMMERCE HEALTH & WELLNESS</div>
+            <div class="fase-meta">Mes 3–6</div>
+          </div>
+          <div class="fase-objetivo">Objetivo: Primera fuente de ingreso totalmente independiente de tu tiempo</div>
+          <div class="fase-desc">Solo activas esta fase cuando el freelance + retainers superen $1,500 USD/mes estables por 30 días consecutivos. Regla de oro: nunca sacrifiques ingreso garantizado por ingreso potencial.</div>
+          <div class="fase-actions">
+            <div class="fase-action">🛒 Nicho: salud/bienestar (suplementos, bienestar emocional, fitness) — alta demanda en Colombia, bajo CAC con Meta Ads bien ejecutado</div>
+            <div class="fase-action">🧪 Empieza con 1 producto, no 10. Valida con $100 USD de ads antes de invertir en inventario</div>
+            <div class="fase-action">🚀 Tu ventaja injusta: tú mismo manejas las ads y el CRO de la tienda → costo operativo casi cero vs competidores</div>
+            <div class="fase-action">📦 Modelo recomendado: dropshipping local CO primero (sin inventario) → cuando valides, importa directamente</div>
+            <div class="fase-action">📈 KPI de activación: 10 ventas orgánicas/semana antes de escalar con ads pagadas</div>
+          </div>
+          <div class="fase-target">
+            <span class="target-label">Meta de ingreso</span>
+            <span class="target-value">$500–1,000 e-com</span>
+          </div>
+        </div>
+
+        <div class="fase-card">
+          <div class="fase-num">5</div>
+          <div class="fase-header">
+            <div class="fase-title">SISTEMA DE 4 INGRESOS</div>
+            <div class="fase-meta">Mes 6–12</div>
+          </div>
+          <div class="fase-objetivo">Objetivo: $4,000 USD/mes con múltiples fuentes, sin depender de una sola</div>
+          <div class="fase-desc">Cuando llegas aquí, el juego cambia. Ya no intercambias tiempo por dinero — tienes sistemas que trabajan por ti. Esta es la verdadera independencia financiera.</div>
+          <div class="fase-actions">
+            <div class="fase-action">💼 Freelance premium: $1,500 USD (3 retainers + proyectos selectivos, $80+/hora)</div>
+            <div class="fase-action">🛒 E-commerce: $1,500 USD (Shopify Colombia escaleado, posible expansión ARG/MEX)</div>
+            <div class="fase-action">📦 Productos digitales: $500 USD (cursos, templates, herramientas — ingreso pasivo real)</div>
+            <div class="fase-action">📈 Trading real XM (bono sin depósito): objetivo $300-500 USD/mes — esto llega ÚLTIMO, cuando el resto sea estable</div>
+            <div class="fase-action">🔍 SEO Armada Digital: empieza 1-2 nichos web con contenido AI-assisted, monetización con afiliados — horizonte 18 meses</div>
+          </div>
+          <div class="fase-target">
+            <span class="target-label">Meta de ingreso total</span>
+            <span class="target-value">$4,000+ USD/mes</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SEMANA IDEAL -->
+  <div class="tab-content" id="tab-semana">
+    <div class="section reveal">
+      <div class="section-label">04 — Tiempo = capital</div>
+      <div class="section-title">TU SEMANA IDEAL (FASE 1–2)</div>
+      <p style="font-size:13px; color: var(--text-dim); margin-bottom: 24px; line-height: 1.7;">Diseñada para maximizar el output con tu rutina real (5am → hija al colegio → regreso 6:40am). Cada bloque tiene un propósito. El que controla su calendario controla su ingreso.</p>
+
+      <div class="week-grid">
+        <div class="day-col">
+          <div class="day-name">LUN</div>
+          <div class="day-block db-client">6:40–9am<br>Clientes</div>
+          <div class="day-block db-free">9–12pm<br>Propuestas</div>
+          <div class="day-block db-ecom">2–4pm<br>Producto digital</div>
+          <div class="day-block db-trade">8:30pm<br>Trading 45min</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">MAR</div>
+          <div class="day-block db-client">6:40–12pm<br>Ejecución cliente</div>
+          <div class="day-block db-learn">2–4pm<br>Skill up</div>
+          <div class="day-block db-trade">8:30pm<br>Trading 45min</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">MIÉ</div>
+          <div class="day-block db-client">6:40–10am<br>Clientes</div>
+          <div class="day-block db-free">10am–12pm<br>Ventas / Outreach</div>
+          <div class="day-block db-ecom">2–5pm<br>E-commerce</div>
+          <div class="day-block db-trade">8:30pm<br>Trading 45min</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">JUE</div>
+          <div class="day-block db-client">6:40–12pm<br>Ejecución cliente</div>
+          <div class="day-block db-ecom">2–4pm<br>Producto digital</div>
+          <div class="day-block db-trade">8:30pm<br>Trading 45min</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">VIE</div>
+          <div class="day-block db-client">6:40–10am<br>Clientes</div>
+          <div class="day-block db-free">10am–12pm<br>Admin / Cobros</div>
+          <div class="day-block db-learn">2–4pm<br>Revisión semanal</div>
+          <div class="day-block db-rest">8pm<br>Descanso</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">SÁB</div>
+          <div class="day-block db-ecom">9am–1pm<br>E-commerce / Producto</div>
+          <div class="day-block db-free">3–5pm<br>Estrategia</div>
+          <div class="day-block db-rest">Eve<br>Familia</div>
+        </div>
+        <div class="day-col">
+          <div class="day-name">DOM</div>
+          <div class="day-block db-rest">Mañana<br>Familia</div>
+          <div class="day-block db-learn">3–5pm<br>Planear semana</div>
+          <div class="day-block db-rest">Eve<br>Recargar</div>
+        </div>
+      </div>
+
+      <br>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:#27AE60;border-radius:2px"></span>Ventas/Propuestas</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:var(--gold);border-radius:2px"></span>Ejecución cliente</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:var(--accent);border-radius:2px"></span>E-commerce / Producto</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:#2980B9;border-radius:2px"></span>Trading</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:#8E44AD;border-radius:2px"></span>Aprendizaje</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)"><span style="width:12px;height:12px;background:var(--mid2);border-radius:2px"></span>Descanso/Familia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: REGLAS -->
+  <div class="tab-content" id="tab-reglas">
+    <div class="section reveal">
+      <div class="section-label">05 — Las reglas inquebrantables</div>
+      <div class="section-title">TU CÓDIGO DE JUEGO</div>
+      <p style="font-size:13px; color: var(--text-dim); margin-bottom: 24px; line-height: 1.7;">Estas reglas no son sugerencias. Son la diferencia entre los que llegan y los que eternamente están "a punto de". Cada una está diseñada específicamente para tu situación y tus patrones.</p>
+
+      <div class="regla-card">
+        <div class="regla-icon">🔒</div>
+        <div>
+          <div class="regla-title">Regla del foco único mensual</div>
+          <div class="regla-desc">Cada mes tiene UN objetivo principal. Todo lo demás es secundario. Escríbelo, ponlo visible, y mide cada decisión contra ese objetivo. Si no sirve al objetivo del mes, espera.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">💰</div>
+        <div>
+          <div class="regla-title">No reducir freelance hasta e-commerce = 50% del ingreso</div>
+          <div class="regla-desc">Ya la tienes clara y es correcta. Añade: no reinviertas más del 20% de tu ingreso mensual en proyectos nuevos hasta que cada fuente existente esté estable.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">📈</div>
+        <div>
+          <div class="regla-title">Sube tarifas cada 90 días mientras entregues resultados</div>
+          <div class="regla-desc">No esperes a "sentirte listo" — espera a terminar el siguiente proyecto bien y sube. El mercado no te sube la tarifa solo; tú debes pedirlo. Los clientes que no aceptan no eran tus mejores clientes.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">⏱️</div>
+        <div>
+          <div class="regla-title">Trading: máximo 45 minutos por sesión, nunca en alta volatilidad</div>
+          <div class="regla-desc">Ya sabes esto. Pero añade: si en 3 meses el demo no muestra consistencia (más de 60% de trades ganadores), el trading va a pausa de 30 días para no convertirse en distracción cognitiva.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">🚫</div>
+        <div>
+          <div class="regla-title">Ningún proyecto nuevo hasta que el actual tenga tracción</div>
+          <div class="regla-desc">Tracción = ingreso o métrica medible, no "está avanzando". Roblox, TikTok, SEO — todos esperan hasta que freelance + e-commerce estén en $2,500/mes juntos. El orden importa más que la velocidad.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">📊</div>
+        <div>
+          <div class="regla-title">Revisión semanal cada domingo: 3 preguntas</div>
+          <div class="regla-desc">¿Avancé en mi objetivo del mes? ¿Qué me costó tiempo sin resultado? ¿Qué haré diferente esta semana? Responde con honestidad brutal. Un freelancer que no mide no puede mejorar.</div>
+        </div>
+      </div>
+
+      <div class="regla-card">
+        <div class="regla-icon">🤝</div>
+        <div>
+          <div class="regla-title">Gana dinero antes de perfeccionar el producto</div>
+          <div class="regla-desc">El mejor momento para vender tu curso de automatización era cuando terminaste de construirlo. El segundo mejor momento es mañana. Lanza imperfecto, mejora con clientes reales. Perfectionar sin vender es miedo disfrazado de trabajo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: MENTALIDAD -->
+  <div class="tab-content" id="tab-mentalidad">
+    <div class="section reveal">
+      <div class="section-label">06 — El software interno</div>
+      <div class="section-title">REPROGRAMACIÓN MENTAL</div>
+      <p style="font-size:13px; color: var(--text-dim); margin-bottom: 24px; line-height: 1.7;">Tu ingreso siempre llegará hasta el nivel que tu identidad permita. Los libros que has leído te dieron el marco — ahora hay que instalarlo en decisiones diarias reales.</p>
+
+      <div class="mantra-grid">
+        <div class="mantra-card">
+          <div class="mantra-quote">"Los ricos construyen redes. Los pobres buscan trabajo." La diferencia no es el talento — es el sistema que construyes.</div>
+          <div class="mantra-source">↑ Kiyosaki / Padre Rico — aplicado a ti</div>
+        </div>
+        <div class="mantra-card">
+          <div class="mantra-quote">Tu blueprint financiero interno define tu techo. Si cobras poco, no es el mercado — es tu creencia sobre lo que mereces.</div>
+          <div class="mantra-source">↑ T. Harv Eker — Secretos de la Mente Millonaria</div>
+        </div>
+        <div class="mantra-card">
+          <div class="mantra-quote">El definitivo desbloqueo es este: dejas de vender tiempo y empiezas a vender valor acumulado. Tus horas valen más de lo que cobras.</div>
+          <div class="mantra-source">↑ Princìpio de leverage — Andrés Canaria, 2026</div>
+        </div>
+        <div class="mantra-card">
+          <div class="mantra-quote">"Todo el mundo quiere ser rico, pero pocos están dispuestos a hacer lo aburrido con consistencia." Lo aburrido: enviar propuestas, subir tarifas, revisar métricas.</div>
+          <div class="mantra-source">↑ Principio de ejecución consistente</div>
+        </div>
+        <div class="mantra-card">
+          <div class="mantra-quote">Eres padre, freelancer, trader en formación, constructor de e-commerce. La fuerza no está en hacer todo — está en saber qué no hacer hoy.</div>
+          <div class="mantra-source">↑ Stoicismo aplicado a la productividad</div>
+        </div>
+        <div class="mantra-card">
+          <div class="mantra-quote">Llevas a tu hija al colegio en bicicleta cada día a las 6am. Eso es disciplina real. Ese mismo músculo mueve negocios cuando se dirige bien.</div>
+          <div class="mantra-source">↑ Tu identidad ya está construida — úsala</div>
+        </div>
+      </div>
+
+      <br>
+      <div style="background: var(--dark3); border: 1px solid rgba(212,168,67,0.2); border-radius: 10px; padding: 28px; margin-top: 8px;">
+        <div class="section-label" style="margin-bottom: 12px;">Tu declaración de intención</div>
+        <div style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 18px; color: var(--text); line-height: 1.7;">
+          "Soy un especialista en crecimiento digital que construye sistemas de ingreso escalables desde Bogotá. Cobro por el valor que entrego, no por las horas que trabajo. En 12 meses, mis ingresos serán $4,000 USD/mes. Ejecuto hoy, perfecciono mañana."
+        </div>
+        <div style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--gold-dim);">ANDRÉS CANARIA · BOGOTÁ · ABRIL 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-section reveal">
+    <div class="cta-title">EL PRIMER PASO<br>ES HOY</div>
+    <div class="cta-desc">
+      No dentro de cuando termines el curso, ni cuando "sientas que estás listo." El debloqueo económico no ocurre cuando tienes el plan perfecto — ocurre cuando ejecutas el primer paso imperfecto.
+      <br><br>
+      <strong style="color: var(--gold);">Tu acción esta semana:</strong> Reescribe tu perfil de Workana + sube tarifas 35% + contáctale a un cliente pasado con oferta de retainer.
+    </div>
+    <div class="cta-date">Construido para Andrés Canaria · Bogotá · Abril 3, 2026</div>
+  </div>
+
+</div>
+
+<script>
+  // Tab switching
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', btn.getAttribute('onclick').includes(id));
+    });
+    document.querySelectorAll('.tab-content').forEach(el => {
+      el.classList.toggle('active', el.id === 'tab-' + id);
+    });
+    setTimeout(animateBars, 100);
+    setTimeout(revealAll, 100);
+  }
+
+  // Scroll reveal
+  function revealAll() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }
+
+  // Animate income bars
+  function animateBars() {
+    document.querySelectorAll('.income-bar-fill').forEach(bar => {
+      const target = bar.dataset.target;
+      if (target) setTimeout(() => { bar.style.width = target + '%'; }, 200);
+    });
+  }
+
+  // Init on load
+  window.addEventListener('load', () => {
+    setTimeout(revealAll, 300);
+    setTimeout(animateBars, 600);
+  });
+
+  // IntersectionObserver for reveals
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
